@@ -1,6 +1,6 @@
 # 📖 Informe del Proyecto “Detección de Riesgo de Ataques Cardiacos”
-Por: Darwin Montaño
-Curso: Herramientas para inteligencia artificial
+**Por:** Darwin Montaño  
+**Curso:** Herramientas para Inteligencia Artificial  
 
 <!--- Índice -->
 ## 📑 Contenidos

@@ -27,33 +27,39 @@ Para abordar este reto, hemos desarrollado una aplicación web basada en Flask q
 
 En este proyecto se han integrado diversas tecnologías y librerías, cada una especializada en una parte del flujo de trabajo:
 
+## 2. Marco Teórico
+
+En este proyecto se han integrado diversas tecnologías y librerías, cada una especializada en una parte del flujo de trabajo:
+
 **Flask**  
-Es un micro‐framework de Python para el desarrollo de aplicaciones web. Su simplicidad y flexibilidad permiten definir rutas, manejar formularios y renderizar plantillas HTML con Jinja2, lo que facilita la construcción de una interfaz ligera y altamente personalizable [1].
+Es un micro‐framework de Python para el desarrollo de aplicaciones web. Su simplicidad y flexibilidad permiten definir rutas, manejar formularios y renderizar plantillas HTML con Jinja2, lo que facilita la construcción de una interfaz ligera y altamente personalizable (Pallets Projects, s.f.).
 
 **pandas**  
-Biblioteca para la manipulación y análisis de datos en Python. Con pandas cargamos los archivos CSV en estructuras DataFrame, limpiamos valores faltantes y preprocesamos los datos para entrenamiento o visualización de forma eficiente [2].
+Biblioteca para la manipulación y análisis de datos en Python. Con pandas cargamos los archivos CSV en estructuras DataFrame, limpiamos valores faltantes y preprocesamos los datos de forma eficiente (The pandas development team, 2023).
 
 **scikit-learn**  
 Conjunto de herramientas de Machine Learning en Python. En este proyecto empleamos:
 - **StandardScaler** para normalizar variables numéricas (medias cero, varianzas unitarias).  
-- **RandomForestClassifier** como algoritmo predictivo, por su robustez ante datos mixtos y su capacidad para capturar interacciones no lineales [3].
+- **RandomForestClassifier** como algoritmo predictivo, por su robustez ante datos mixtos y su capacidad para capturar interacciones no lineales (Pedregosa et al., 2011).
 
 **MLflow**  
-Plataforma de código abierto para el registro, seguimiento y despliegue de experimentos de ML. Usamos MLflow para guardar parámetros, métricas (accuracy, F1-score) y versiones del modelo, y para cargar el modelo entrenado desde el servidor de tracking en la aplicación Flask [4].
+Plataforma de código abierto para el registro, seguimiento y despliegue de experimentos de ML. Usamos MLflow para guardar parámetros, métricas (accuracy, F1-score) y versiones del modelo, y para cargar el modelo entrenado desde el servidor de tracking en la aplicación Flask (MLflow Contributors, s.f.).
 
 **matplotlib (backend “Agg”)**  
-Librería estándar de Python para la creación de gráficos. Configuramos el backend “Agg” para renderizar imágenes en PNG de forma no interactiva en servidor, lo que nos permite generar y guardar los gráficos de resultados sin necesidad de entorno gráfico [5].
+Librería estándar de Python para la creación de gráficos. Configuramos el backend “Agg” para renderizar imágenes en PNG de forma no interactiva en servidor, lo que nos permite generar y guardar los gráficos de resultados sin necesidad de entorno gráfico (Hunter, 2007).
 
 **HTML y CSS**  
-Lenguajes de marcado y estilos para la interfaz de usuario. Con HTML5 y CSS3 maquetamos el formulario y las páginas de resultados, aplicando gradientes de fondo y contenedores semitransparentes que mejoran la experiencia visual [6].
+Lenguajes de marcado y estilos para la interfaz de usuario. Con HTML5 y CSS3 maquetamos el formulario y las páginas de resultados, aplicando gradientes de fondo y contenedores semitransparentes que mejoran la experiencia visual (World Wide Web Consortium, 2014; 2018).
 
 ---
 
-## 7. Bibliografía
+## 7. Bibliografía (formato APA)
 
-1. Pallets Projects. *Flask Documentation*. Disponible en: https://flask.palletsprojects.com/  
-2. The Pandas Development Team. *pandas: powerful Python data analysis toolkit*. Disponible en: https://pandas.pydata.org/  
-3. Pedregosa F, Varoquaux G, Gramfort A, et al. *Scikit-learn: Machine Learning in Python*. J. Mach. Learn. Res. 12:2825–2830 (2011).  
-4. MLflow Contributors. *MLflow Documentation*. Disponible en: https://mlflow.org/  
-5. Hunter J. *Matplotlib: A 2D Graphics Environment*. Computing in Science & Engineering, vol. 9, no. 3, 2007, pp. 90–95.  
-6. World Wide Web Consortium (W3C). *HTML5* & *CSS3* Specifications. Disponible en: https://www.w3.org/TR/html5/ y https://www.w3.org/Style/CSS/  
+- Pallets Projects. (s. f.). *Flask Documentation*. Recuperado el 29 de mayo de 2025, de https://flask.palletsprojects.com/  
+- The pandas development team. (2023). *pandas: powerful Python data analysis toolkit*. Recuperado el 29 de mayo de 2025, de https://pandas.pydata.org/  
+- Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., … & Duchesnay, É. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830. Recuperado de https://scikit-learn.org/  
+- MLflow Contributors. (s. f.). *MLflow documentation*. Recuperado el 29 de mayo de 2025, de https://mlflow.org/  
+- Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. Recuperado de https://matplotlib.org/  
+- World Wide Web Consortium. (2014). *HTML5: A vocabulary and associated APIs for HTML and XHTML*. Recuperado el 29 de mayo de 2025, de https://www.w3.org/TR/html5/  
+- World Wide Web Consortium. (2018). *Cascading Style Sheets (CSS) Snapshot 2018*. Recuperado el 29 de mayo de 2025, de https://www.w3.org/Style/CSS/
+

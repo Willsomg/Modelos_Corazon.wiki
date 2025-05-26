@@ -16,7 +16,7 @@
   - [4.3 Desarrollo de la Aplicación Web con Flask](#43-desarrollo-de-la-aplicación-web-con-flask)  
 - [5. Visualizaciones Generadas](#5-visualizaciones-generadas)  
   - [5.1 Mapa de Calor de la Matriz de Correlaciones](#51-mapa-de-calor-de-la-matriz-de-correlaciones)  
-  - [5.2 Distribución de Ataques Cardíacos](#52-distribución-de-ataques-cardiacos)  
+  - [5.2 Distribución de Ataques Cardíacos](#52-distribución-de-ataques-cardíacos)  
   - [5.3 Distribución de Resultados por Género](#53-distribución-de-resultados-por-género)  
   - [5.4 Casos Positivos y Negativos por Grupo de Edad](#54-casos-positivos-y-negativos-por-grupo-de-edad)  
   - [5.5 Página de Predicción (Vista Principal)](#55-página-de-predicción-vista-principal)  

@@ -9,7 +9,7 @@
 1. [Introducción](#1-introducción)  
 2. [Marco Teórico](#2-marco-teórico)  
 3. [Descripción del Dataset](#3-descripción-del-dataset)  
-4. [Pasos Realizados](#4-pasos-realizados)  
+4. [Descripción de los Pasos Realizados](#4-descripción-de-los--pasos-realizados)  
 5. [Visualizaciones Generadas](#5-visualizaciones-generadas)  
 6. [Conclusiones](#6-conclusiones)  
 7. [Bibliografía](#7-bibliografía)  

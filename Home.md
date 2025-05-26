@@ -1,4 +1,4 @@
-# Modelo de detección de riesgo de ataques cardiacos mediante formulario
+# Modelo de detección de riesgo de ataques cardiacos mediante formulario web
 **Por:** Darwin Montaño  
 **Curso:** Herramientas para Inteligencia Artificial  
 

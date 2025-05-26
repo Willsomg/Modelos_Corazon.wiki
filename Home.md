@@ -103,7 +103,7 @@ A lo largo del proyecto creamos varias gráficas para entender los datos, evalua
 
 Representa las correlaciones entre todas las variables numéricas (género, CK-MB, troponina, edad, frecuencia cardíaca, presión sistólica, presión diastólica y glucosa). Los valores van de –1 (azul intenso) a +1 (rojo intenso), lo que nos ayuda a detectar relaciones lineales fuertes o débiles antes de entrenar el modelo.
 
-### 5.2 Distribución de Ataques Cardíacos  
+### 5.2 Distribución de Ataques Cardíacos
 
 ![image](https://github.com/user-attachments/assets/655b6d8f-363c-42ac-bbbd-d96d138046ba)
 

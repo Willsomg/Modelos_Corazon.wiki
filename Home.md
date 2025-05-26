@@ -11,13 +11,12 @@
 5. [Visualizaciones Generadas](#5-visualizaciones-generadas)  
 6. [Conclusiones](#6-conclusiones)  
 7. [Bibliografía](#7-bibliografía)  
-8. [Código Principal](#8-código-principal)  
 
 ---
 
 ## 1. Introducción
 
-Las enfermedades cardiovasculares son la principal causa de mortalidad a nivel global, y con el envejecimiento de la población su impacto continúa en aumento. En muchos casos, un diagnóstico precoz puede marcar la diferencia entre la vida y la muerte, pero los métodos tradicionales requieren equipos costosos y personal especializado. Esto genera una barrera de acceso para gran parte de la población, especialmente en zonas rurales o de bajos recursos.
+Las enfermedades cardiovasculares son la principal causa de mortalidad a nivel global, y con el envejecimiento de la población su impacto continúa en aumento. En muchos casos, un diagnóstico precoz puede marcar la diferencia entre la vida y la muerte, pero los métodos tradicionales requieren equipos y sobre todo personal especializado. Esto genera una barrera de acceso para gran parte de la población.
 
 Para abordar este reto, hemos desarrollado una aplicación web basada en Flask que emplea técnicas de inteligencia artificial para estimar el riesgo de sufrir un ataque cardíaco. A partir de datos clínicos básicos —género, edad, marcadores bioquímicos como CK-MB y troponina, frecuencia y presión arterial, y nivel de glucosa en sangre— el sistema procesa la información en tiempo real y devuelve una predicción binaria (“Con riesgo” o “Sin riesgo”). Cada predicción queda almacenada en un histórico que permite el seguimiento longitudinal del paciente y el análisis de tendencias mediante visualizaciones interactivas.
 
@@ -59,18 +58,92 @@ Para entrenar nuestro modelo, seleccionamos únicamente las variables numéricas
 
 ## 4. Descripción de los Pasos Realizados
 
-### 4.1 Análisis Exploratorio de las Variables  
-El primer paso consistió en un Análisis Exploratorio de Datos (EDA) para comprender la estructura y calidad del conjunto original. Para ello cargamos por separado el archivo CSV de variables categóricas y el script SQL que contenía las variables numéricas en una base de datos SQLite en memoria. Tras ejecutar el script, extraímos las dos tablas y las unimos por la columna `farm_id` (en nuestro caso, `patient_id`) para formar un único DataFrame. A continuación verificamos los tipos de dato de cada columna, detectamos y contabilizamos posibles valores nulos y, una vez limpio, exportamos el DataFrame resultante a un nuevo CSV. Sobre este CSV ya definitivo realizamos diversas visualizaciones —histogramas, diagramas de dispersión y mapas de calor de correlaciones— que nos permitieron identificar distribuciones atípicas, sesgos y relaciones iniciales entre los marcadores bioquímicos y la etiqueta de “ataque” o “no ataque”.
+### 4.1 Análisis Exploratorio de las Variables 
+ 
+El primer paso consistió en un Análisis Exploratorio de Datos (EDA) para comprender la estructura y calidad del conjunto original. Para ello cargamos por separado el archivo CSV de variables categóricas y el script SQL que contenía las variables numéricas en una base de datos SQLite en memoria. Tras ejecutar el script, se extraen las dos tablas y se unen por la columna `patient_id` para formar un único DataFrame. A continuación verificamos los tipos de dato de cada columna, detectamos y contabilizamos posibles valores nulos y, una vez limpio, exportamos el DataFrame resultante a un nuevo CSV. Sobre este CSV ya definitivo realizamos diversas visualizaciones —graficas de pastel, gráficos de barras y mapas de calor de correlaciones— que nos permitieron identificar distribuciones atípicas, sesgos y relaciones iniciales con la etiqueta de “ataque” o “no ataque”.
 
 ### 4.2 Entrenamiento y Selección de Modelo con MLflow  
-Con el conjunto de datos preparado, pasamos a entrenar un modelo de clasificación binaria. Elegimos **RandomForestClassifier** de scikit-learn por su capacidad para manejar variables mixtas y capturar patrones no lineales sin excesiva sintonía de parámetros. Utilizamos `LabelEncoder` para transformar la variable objetivo, `StandardScaler` para normalizar las características numéricas y `train_test_split` (80/20 con estratificación) para evaluar de manera fiable el desempeño. Definimos un diccionario de hiperparámetros (número de árboles, profundidad máxima, mínimo de muestras por división, etc.) y abrimos una corrida en MLflow; allí registramos cada parámetro, calculamos métricas de precisión y F1-score, y almacenamos el modelo entrenado. Este proceso se repitió variando los hiperparámetros hasta maximizar el accuracy en el conjunto de prueba. Finalmente, desde la interfaz de MLflow comparábamos las ejecuciones y seleccionábamos la versión del modelo con mejor desempeño para su posterior despliegue.
+
+Con el conjunto de datos preparado, pasamos a entrenar un modelo de clasificación binaria. Elegimos **RandomForestClassifier** de scikit-learn por su capacidad para manejar variables mixtas y capturar patrones no lineales sin excesiva sintonía de parámetros. Utilizamos `LabelEncoder` para transformar la variable objetivo, `StandardScaler` para normalizar las características numéricas y `train_test_split` (80/20 con estratificación) para evaluar de manera fiable el desempeño. Definimos un diccionario de hiperparámetros (número de árboles, profundidad máxima, mínimo de muestras por división, etc.) y abrimos una corrida en MLflow; allí registramos cada parámetro, calculamos métricas de precisión y F1-score, y almacenamos el modelo entrenado. Este proceso se repitió variando los hiperparámetros hasta maximizar el accuracy en el conjunto de prueba. Finalmente, desde la interfaz de MLflow comparábamos las ejecuciones y seleccionábamos la versión del modelo con mejor desempeño para su posterior despliegue, en este caso se eligio un modelo con una precisión de 98,5%.
+
+Accuracy: 0.985
+              precision    recall  f1-score   support
+
+    negative       0.98      0.98      0.98       102
+    positive       0.99      0.99      0.99       162
+
+    accuracy                           0.98       264
+   macro avg       0.98      0.98      0.98       264
+weighted avg       0.98      0.98      0.98       264
 
 ### 4.3 Desarrollo de la Aplicación Web con Flask  
-Con el modelo óptimo ya disponible en el registro de MLflow, creamos una aplicación web ligera en Flask. En la ruta principal (`/`) desplegamos un formulario que solicita al usuario los valores de cada marcador clínico. Al enviar, Flask carga el modelo mediante `mlflow.sklearn.load_model`, transforma y escala los datos de entrada igual que en entrenamiento, y devuelve la predicción “Con riesgo” o “Sin riesgo”. Cada vez que se realiza una predicción, registramos la entrada y el resultado en un archivo CSV (`Data/records.csv`). En la ruta secundaria (`/registros`) leemos ese histórico, generamos automáticamente un gráfico de barras con el conteo total de casos (verde pastel vs. rojo terracota) y mostramos los últimos cinco registros en una tabla con encabezados en español. Finalmente, iteramos sobre el código CSS/HTML para mejorar la estética, ajustar espacios y garantizar una experiencia de usuario fluida y responsiva.  
+
+Con el modelo óptimo ya disponible en el registro de MLflow, creamos una aplicación web ligera en Flask. En la ruta principal desplegamos un formulario que solicita al usuario los valores de cada marcador clínico. Al enviar, Flask carga el modelo mediante `mlflow.sklearn.load_model`, transforma y escala los datos de entrada igual que en entrenamiento, y devuelve la predicción “Con riesgo” o “Sin riesgo”. Cada vez que se realiza una predicción, registramos la entrada y el resultado en un archivo CSV (`Data/records.csv`). En la ruta secundaria (`/registros`) leemos ese histórico, generamos automáticamente un gráfico de barras con el conteo total de casos (verde pastel vs. rojo terracota) y mostramos los últimos cinco registros en una tabla con encabezados en español. Finalmente, iteramos sobre el código CSS/HTML para mejorar la estética, ajustar espacios y garantizar una experiencia de usuario fluida y responsiva.  
 
 ---
 
-## 6. Bibliografía (formato APA)
+## 5. Visualizaciones Generadas
+
+A lo largo del proyecto creamos varias gráficas para entender los datos, evaluar el modelo y mostrar resultados en la aplicación:
+
+### 5.1 Mapa de Calor de la Matriz de Correlaciones  
+
+**Título:** Mapa de calor de la matriz de correlaciones  
+
+![image](https://github.com/user-attachments/assets/8ee3e4e5-3491-4e0f-9fcb-e74c27edc0e3)
+
+**Descripción:** Representa las correlaciones entre todas las variables numéricas (género, CK-MB, troponina, edad, frecuencia cardíaca, presión sistólica, presión diastólica y glucosa). Los valores van de –1 (azul intenso) a +1 (rojo intenso), lo que nos ayuda a detectar relaciones lineales fuertes o débiles antes de entrenar el modelo.
+
+### 5.2 Distribución de Resultados en el Dataset  
+
+**Título:** Distribución de ataques cardíacos  
+
+![image](https://github.com/user-attachments/assets/655b6d8f-363c-42ac-bbbd-d96d138046ba)
+
+**Descripción:** Gráfico de pastel que muestra el porcentaje de registros con resultado “positive” (ataque) y “negative” (sin ataque) en todo el dataset. Permite ver de un vistazo el balance de clases antes del entrenamiento.
+
+### 5.3 Distribución de Resultados por Género  
+**Título:** Distribución de resultados: Mujer / Hombre 
+
+![image](https://github.com/user-attachments/assets/4fdf7caa-1088-4677-82b9-b0d5ba6a499e)
+
+![image](https://github.com/user-attachments/assets/deca6552-9f59-43b7-b58c-4bd43f1d3817)
+ 
+**Descripción:** Dos gráficos de pastel, uno para pacientes mujeres y otro para hombres, que comparan el porcentaje de casos “positive” vs “negative” por sexo. Ayuda a identificar posibles diferencias en riesgo según el género.
+
+### 5.4 Casos Positivos y Negativos por Grupo de Edad
+ 
+**Título:** Casos positivos y negativos por grupo de edad  
+
+![image](https://github.com/user-attachments/assets/7801158b-7c06-4cc1-a577-c3d55d5d0a73)
+
+**Descripción:** Gráfico de barras agrupadas que muestra, para cada rango de edad (0-9, 10-19, …, 90-99), la cantidad de casos positivos y negativos. Sirve para detectar en qué segmentos de edad hay mayor concentración de ataques.
+
+---
+
+### 5.5 Página de Predicción (Vista Principal)
+
+![image](https://github.com/user-attachments/assets/0704e0b3-96de-470f-b3d9-db53faba4e8b)
+
+Se presenta la **página de predicción**, un formulario cuidadosamente diseñado para introducir los datos clínicos del paciente. Al pulsar “Predecir riesgo”, Flask carga el modelo desde MLflow, ejecuta la predicción y muestra en pantalla un mensaje destacado (“Con riesgo” o “Sin riesgo”)
+
+### 5.6 Página de Histórico de Predicciones
+
+![image](https://github.com/user-attachments/assets/ee0090b2-2bcd-4b98-962e-d24ddb7d042a)
+
+En esta sección se accede al **histórico de predicciones**, donde se visualiza de un vistazo el comportamiento global y reciente de la herramienta. Cada nueva predicción se añade automáticamente a esta pagina, de modo que tanto el gráfico como la tabla reflejan siempre los datos más recientes.
+
+---
+
+## 6. Conclusiones
+
+En este proyecto hemos demostrado que una solución ligera basada en Flask y scikit-learn puede ofrecer predicciones de riesgo de ataque cardíaco con alta precisión, apoyándose en marcadores clínicos. El uso de `RandomForestClassifier` junto con MLflow facilitó la exploración y comparación de distintas configuraciones de hiperparámetros, permitiendo seleccionar la versión del modelo con mejor desempeño de forma reproducible.
+
+El gráfico de “Total de casos” y la tabla de “Últimos casos” proporcionan a profesionales de la salud una visión inmediata del estado de riesgo de su población de pacientes, y los análisis exploratorios iniciales ayudan a identificar patrones relevantes, como mayor incidencia de resultados “positive” en edades medias-altas y diferencias sutiles entre géneros.
+
+---
+
+## 7. Bibliografía (formato APA)
 
 - Pallets Projects. (s. f.). *Flask Documentation*. Recuperado el 29 de mayo de 2025, de https://flask.palletsprojects.com/  
 - The pandas development team. (2023). *pandas: powerful Python data analysis toolkit*. Recuperado el 29 de mayo de 2025, de https://pandas.pydata.org/  

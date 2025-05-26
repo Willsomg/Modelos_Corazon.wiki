@@ -87,22 +87,17 @@ A lo largo del proyecto creamos varias gráficas para entender los datos, evalua
 
 ### 5.1 Mapa de Calor de la Matriz de Correlaciones  
 
-**Título:** Mapa de calor de la matriz de correlaciones  
-
 ![image](https://github.com/user-attachments/assets/8ee3e4e5-3491-4e0f-9fcb-e74c27edc0e3)
 
 Representa las correlaciones entre todas las variables numéricas (género, CK-MB, troponina, edad, frecuencia cardíaca, presión sistólica, presión diastólica y glucosa). Los valores van de –1 (azul intenso) a +1 (rojo intenso), lo que nos ayuda a detectar relaciones lineales fuertes o débiles antes de entrenar el modelo.
 
 ### 5.2 Distribución de Resultados en el Dataset  
 
-**Título:** Distribución de ataques cardíacos  
-
 ![image](https://github.com/user-attachments/assets/655b6d8f-363c-42ac-bbbd-d96d138046ba)
 
 Gráfico de pastel que muestra el porcentaje de registros con resultado “positive” (ataque) y “negative” (sin ataque) en todo el dataset. Permite ver de un vistazo el balance de clases antes del entrenamiento.
 
-### 5.3 Distribución de Resultados por Género  
-**Título:** Distribución de resultados: Mujer / Hombre 
+### 5.3 Distribución de Resultados por Género   
 
 ![image](https://github.com/user-attachments/assets/4fdf7caa-1088-4677-82b9-b0d5ba6a499e)
 
@@ -110,9 +105,7 @@ Gráfico de pastel que muestra el porcentaje de registros con resultado “posit
  
 Dos gráficos de pastel, uno para pacientes mujeres y otro para hombres, que comparan el porcentaje de casos “positive” vs “negative” por sexo. Ayuda a identificar posibles diferencias en riesgo según el género.
 
-### 5.4 Casos Positivos y Negativos por Grupo de Edad
- 
-**Título:** Casos positivos y negativos por grupo de edad  
+### 5.4 Casos Positivos y Negativos por Grupo de Edad 
 
 ![image](https://github.com/user-attachments/assets/7801158b-7c06-4cc1-a577-c3d55d5d0a73)
 

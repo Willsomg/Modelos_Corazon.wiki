@@ -29,10 +29,10 @@ En este proyecto se han integrado diversas tecnologías y librerías, cada una e
 **Flask**  
 Es un micro‐framework de Python para el desarrollo de aplicaciones web. Su simplicidad y flexibilidad permiten definir rutas, manejar formularios y renderizar plantillas HTML con Jinja2, lo que facilita la construcción de una interfaz ligera y altamente personalizable (Pallets Projects, s.f.).
 
-**pandas**  
+**Pandas**  
 Biblioteca para la manipulación y análisis de datos en Python. Con pandas cargamos los archivos CSV en estructuras DataFrame, limpiamos valores faltantes y preprocesamos los datos de forma eficiente (The pandas development team, 2023).
 
-**scikit-learn**  
+**Scikit-learn**  
 Conjunto de herramientas de Machine Learning en Python. En este proyecto empleamos:
 - **StandardScaler** para normalizar variables numéricas (medias cero, varianzas unitarias).  
 - **RandomForestClassifier** como algoritmo predictivo, por su robustez ante datos mixtos y su capacidad para capturar interacciones no lineales (Pedregosa et al., 2011).
@@ -40,7 +40,7 @@ Conjunto de herramientas de Machine Learning en Python. En este proyecto empleam
 **MLflow**  
 Plataforma de código abierto para el registro, seguimiento y despliegue de experimentos de ML. Usamos MLflow para guardar parámetros, métricas (accuracy, F1-score) y versiones del modelo, y para cargar el modelo entrenado desde el servidor de tracking en la aplicación Flask (MLflow Contributors, s.f.).
 
-**matplotlib (backend “Agg”)**  
+**Matplotlib (backend “Agg”)**  
 Librería estándar de Python para la creación de gráficos. Configuramos el backend “Agg” para renderizar imágenes en PNG de forma no interactiva en servidor, lo que nos permite generar y guardar los gráficos de resultados sin necesidad de entorno gráfico (Hunter, 2007).
 
 **HTML y CSS**  

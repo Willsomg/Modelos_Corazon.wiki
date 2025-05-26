@@ -66,15 +66,14 @@ El primer paso consistió en un Análisis Exploratorio de Datos (EDA) para compr
 
 Con el conjunto de datos preparado, pasamos a entrenar un modelo de clasificación binaria. Elegimos **RandomForestClassifier** de scikit-learn por su capacidad para manejar variables mixtas y capturar patrones no lineales sin excesiva sintonía de parámetros. Utilizamos `LabelEncoder` para transformar la variable objetivo, `StandardScaler` para normalizar las características numéricas y `train_test_split` (80/20 con estratificación) para evaluar de manera fiable el desempeño. Definimos un diccionario de hiperparámetros (número de árboles, profundidad máxima, mínimo de muestras por división, etc.) y abrimos una corrida en MLflow; allí registramos cada parámetro, calculamos métricas de precisión y F1-score, y almacenamos el modelo entrenado. Este proceso se repitió variando los hiperparámetros hasta maximizar el accuracy en el conjunto de prueba. Finalmente, desde la interfaz de MLflow comparábamos las ejecuciones y seleccionábamos la versión del modelo con mejor desempeño para su posterior despliegue, en este caso se eligio un modelo con una precisión de 98,5%.
 
-Accuracy: 0.985
-              precision    recall  f1-score   support
+| Clase            | Precisión | Recall | F1-score | Support |
+|------------------|:---------:|:------:|:--------:|--------:|
+| Negative         |   0.98    |  0.98  |   0.98   |   102   |
+| Positive         |   0.99    |  0.99  |   0.99   |   162   |
+| **Accuracy**     |           |        | **0.98** |   264   |
+| **Macro avg**    |   0.98    |  0.98  |   0.98   |   264   |
+| **Weighted avg** |   0.98    |  0.98  |   0.98   |   264   |
 
-    negative       0.98      0.98      0.98       102
-    positive       0.99      0.99      0.99       162
-
-    accuracy                           0.98       264
-   macro avg       0.98      0.98      0.98       264
-weighted avg       0.98      0.98      0.98       264
 
 ### 4.3 Desarrollo de la Aplicación Web con Flask  
 
@@ -92,7 +91,7 @@ A lo largo del proyecto creamos varias gráficas para entender los datos, evalua
 
 ![image](https://github.com/user-attachments/assets/8ee3e4e5-3491-4e0f-9fcb-e74c27edc0e3)
 
-**Descripción:** Representa las correlaciones entre todas las variables numéricas (género, CK-MB, troponina, edad, frecuencia cardíaca, presión sistólica, presión diastólica y glucosa). Los valores van de –1 (azul intenso) a +1 (rojo intenso), lo que nos ayuda a detectar relaciones lineales fuertes o débiles antes de entrenar el modelo.
+Representa las correlaciones entre todas las variables numéricas (género, CK-MB, troponina, edad, frecuencia cardíaca, presión sistólica, presión diastólica y glucosa). Los valores van de –1 (azul intenso) a +1 (rojo intenso), lo que nos ayuda a detectar relaciones lineales fuertes o débiles antes de entrenar el modelo.
 
 ### 5.2 Distribución de Resultados en el Dataset  
 
@@ -100,7 +99,7 @@ A lo largo del proyecto creamos varias gráficas para entender los datos, evalua
 
 ![image](https://github.com/user-attachments/assets/655b6d8f-363c-42ac-bbbd-d96d138046ba)
 
-**Descripción:** Gráfico de pastel que muestra el porcentaje de registros con resultado “positive” (ataque) y “negative” (sin ataque) en todo el dataset. Permite ver de un vistazo el balance de clases antes del entrenamiento.
+Gráfico de pastel que muestra el porcentaje de registros con resultado “positive” (ataque) y “negative” (sin ataque) en todo el dataset. Permite ver de un vistazo el balance de clases antes del entrenamiento.
 
 ### 5.3 Distribución de Resultados por Género  
 **Título:** Distribución de resultados: Mujer / Hombre 
@@ -109,7 +108,7 @@ A lo largo del proyecto creamos varias gráficas para entender los datos, evalua
 
 ![image](https://github.com/user-attachments/assets/deca6552-9f59-43b7-b58c-4bd43f1d3817)
  
-**Descripción:** Dos gráficos de pastel, uno para pacientes mujeres y otro para hombres, que comparan el porcentaje de casos “positive” vs “negative” por sexo. Ayuda a identificar posibles diferencias en riesgo según el género.
+Dos gráficos de pastel, uno para pacientes mujeres y otro para hombres, que comparan el porcentaje de casos “positive” vs “negative” por sexo. Ayuda a identificar posibles diferencias en riesgo según el género.
 
 ### 5.4 Casos Positivos y Negativos por Grupo de Edad
  
@@ -117,7 +116,7 @@ A lo largo del proyecto creamos varias gráficas para entender los datos, evalua
 
 ![image](https://github.com/user-attachments/assets/7801158b-7c06-4cc1-a577-c3d55d5d0a73)
 
-**Descripción:** Gráfico de barras agrupadas que muestra, para cada rango de edad (0-9, 10-19, …, 90-99), la cantidad de casos positivos y negativos. Sirve para detectar en qué segmentos de edad hay mayor concentración de ataques.
+Gráfico de barras agrupadas que muestra, para cada rango de edad (0-9, 10-19, …, 90-99), la cantidad de casos positivos y negativos. Sirve para detectar en qué segmentos de edad hay mayor concentración de ataques.
 
 ---
 

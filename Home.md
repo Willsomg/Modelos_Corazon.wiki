@@ -2,6 +2,8 @@
 **Por:** Darwin Montaño  
 **Curso:** Herramientas para Inteligencia Artificial  
 
+---
+
 <!--- Índice -->
 ## 📑 Contenidos
 1. [Introducción](#1-introducción)  

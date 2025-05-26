@@ -27,10 +27,6 @@ Para abordar este reto, hemos desarrollado una aplicación web basada en Flask q
 
 En este proyecto se han integrado diversas tecnologías y librerías, cada una especializada en una parte del flujo de trabajo:
 
-## 2. Marco Teórico
-
-En este proyecto se han integrado diversas tecnologías y librerías, cada una especializada en una parte del flujo de trabajo:
-
 **Flask**  
 Es un micro‐framework de Python para el desarrollo de aplicaciones web. Su simplicidad y flexibilidad permiten definir rutas, manejar formularios y renderizar plantillas HTML con Jinja2, lo que facilita la construcción de una interfaz ligera y altamente personalizable (Pallets Projects, s.f.).
 
@@ -53,7 +49,15 @@ Lenguajes de marcado y estilos para la interfaz de usuario. Con HTML5 y CSS3 maq
 
 ---
 
-## 7. Bibliografía (formato APA)
+## 3. Descripción del Dataset
+
+Este proyecto utiliza el conjunto de datos “Heart Attack Dataset” disponible en Kaggle, recopilado en el Zheen Hospital de Erbil (Irak) entre enero y mayo de 2019 (Mohammadinia & Rashid, 2022). Consta de 1 319 registros de pacientes, cada uno con las siguientes variables: **Gender** (1=Hombre, 0=Mujer), **Age** (años), **Heart rate** (latidos por minuto), **Systolic blood pressure** y **Diastolic blood pressure** (mmHg), **Blood sugar** (mg/dL), **CK-MB** y **Troponin** (ng/mL), así como la etiqueta **Result** (positive/negative). En el origen del dataset, la glucosa se codificó de forma binaria (1 si >120 mg/dL, 0 si ≤120 mg/dL) y el resultado positivo se asoció a un ataque cardíaco (1) versus ninguno (0).
+
+Para entrenar nuestro modelo, seleccionamos únicamente las variables numéricas —edad, frecuencia cardíaca, presión sistólica, presión diastólica, glucosa en sangre, CK-MB y troponina— y las normalizamos con **StandardScaler** para garantizar medias cero y varianzas unitarias. A partir de estos atributos, el **RandomForestClassifier** aprende a predecir la etiqueta binaria “Con riesgo” o “Sin riesgo” de sufrir un ataque cardíaco en tiempo real, mientras que todas las predicciones quedan registradas en un histórico para su posterior análisis.
+
+---
+
+## 6. Bibliografía (formato APA)
 
 - Pallets Projects. (s. f.). *Flask Documentation*. Recuperado el 29 de mayo de 2025, de https://flask.palletsprojects.com/  
 - The pandas development team. (2023). *pandas: powerful Python data analysis toolkit*. Recuperado el 29 de mayo de 2025, de https://pandas.pydata.org/  

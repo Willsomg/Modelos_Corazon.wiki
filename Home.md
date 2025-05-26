@@ -51,9 +51,22 @@ Lenguajes de marcado y estilos para la interfaz de usuario. Con HTML5 y CSS3 maq
 
 ## 3. Descripción del Dataset
 
-Este proyecto utiliza el conjunto de datos “Heart Attack Dataset” disponible en Kaggle, recopilado en el Zheen Hospital de Erbil (Irak) entre enero y mayo de 2019 (Mohammadinia & Rashid, 2022). Consta de 1 319 registros de pacientes, cada uno con las siguientes variables: **Gender** (1=Hombre, 0=Mujer), **Age** (años), **Heart rate** (latidos por minuto), **Systolic blood pressure** y **Diastolic blood pressure** (mmHg), **Blood sugar** (mg/dL), **CK-MB** y **Troponin** (ng/mL), así como la etiqueta **Result** (positive/negative). En el origen del dataset, la glucosa se codificó de forma binaria (1 si >120 mg/dL, 0 si ≤120 mg/dL) y el resultado positivo se asoció a un ataque cardíaco (1) versus ninguno (0).
+Este proyecto utiliza el conjunto de datos “Heart Attack Dataset” disponible en Kaggle, recopilado en el Zheen Hospital de Erbil (Irak) entre enero y mayo de 2019. Consta de 1 319 registros de pacientes, cada uno con las siguientes variables: **Gender** (1=Hombre, 0=Mujer), **Age** (años), **Heart rate** (latidos por minuto), **Systolic blood pressure** y **Diastolic blood pressure** (mmHg), **Blood sugar** (mg/dL), **CK-MB** y **Troponin** (ng/mL), así como la etiqueta **Result** (positive/negative). En el origen del dataset, la glucosa se codificó de forma binaria (1 si >120 mg/dL, 0 si ≤120 mg/dL) y el resultado positivo se asoció a un ataque cardíaco (1) versus ninguno (0) (Mohammadinia, 2025).
 
 Para entrenar nuestro modelo, seleccionamos únicamente las variables numéricas —edad, frecuencia cardíaca, presión sistólica, presión diastólica, glucosa en sangre, CK-MB y troponina— y las normalizamos con **StandardScaler** para garantizar medias cero y varianzas unitarias. A partir de estos atributos, el **RandomForestClassifier** aprende a predecir la etiqueta binaria “Con riesgo” o “Sin riesgo” de sufrir un ataque cardíaco en tiempo real, mientras que todas las predicciones quedan registradas en un histórico para su posterior análisis.
+
+---
+
+## 4. Descripción de los Pasos Realizados
+
+### 4.1 Análisis Exploratorio de las Variables  
+El primer paso consistió en un Análisis Exploratorio de Datos (EDA) para comprender la estructura y calidad del conjunto original. Para ello cargamos por separado el archivo CSV de variables categóricas y el script SQL que contenía las variables numéricas en una base de datos SQLite en memoria. Tras ejecutar el script, extraímos las dos tablas y las unimos por la columna `farm_id` (en nuestro caso, `patient_id`) para formar un único DataFrame. A continuación verificamos los tipos de dato de cada columna, detectamos y contabilizamos posibles valores nulos y, una vez limpio, exportamos el DataFrame resultante a un nuevo CSV. Sobre este CSV ya definitivo realizamos diversas visualizaciones —histogramas, diagramas de dispersión y mapas de calor de correlaciones— que nos permitieron identificar distribuciones atípicas, sesgos y relaciones iniciales entre los marcadores bioquímicos y la etiqueta de “ataque” o “no ataque”.
+
+### 4.2 Entrenamiento y Selección de Modelo con MLflow  
+Con el conjunto de datos preparado, pasamos a entrenar un modelo de clasificación binaria. Elegimos **RandomForestClassifier** de scikit-learn por su capacidad para manejar variables mixtas y capturar patrones no lineales sin excesiva sintonía de parámetros. Utilizamos `LabelEncoder` para transformar la variable objetivo, `StandardScaler` para normalizar las características numéricas y `train_test_split` (80/20 con estratificación) para evaluar de manera fiable el desempeño. Definimos un diccionario de hiperparámetros (número de árboles, profundidad máxima, mínimo de muestras por división, etc.) y abrimos una corrida en MLflow; allí registramos cada parámetro, calculamos métricas de precisión y F1-score, y almacenamos el modelo entrenado. Este proceso se repitió variando los hiperparámetros hasta maximizar el accuracy en el conjunto de prueba. Finalmente, desde la interfaz de MLflow comparábamos las ejecuciones y seleccionábamos la versión del modelo con mejor desempeño para su posterior despliegue.
+
+### 4.3 Desarrollo de la Aplicación Web con Flask  
+Con el modelo óptimo ya disponible en el registro de MLflow, creamos una aplicación web ligera en Flask. En la ruta principal (`/`) desplegamos un formulario que solicita al usuario los valores de cada marcador clínico. Al enviar, Flask carga el modelo mediante `mlflow.sklearn.load_model`, transforma y escala los datos de entrada igual que en entrenamiento, y devuelve la predicción “Con riesgo” o “Sin riesgo”. Cada vez que se realiza una predicción, registramos la entrada y el resultado en un archivo CSV (`Data/records.csv`). En la ruta secundaria (`/registros`) leemos ese histórico, generamos automáticamente un gráfico de barras con el conteo total de casos (verde pastel vs. rojo terracota) y mostramos los últimos cinco registros en una tabla con encabezados en español. Finalmente, iteramos sobre el código CSS/HTML para mejorar la estética, ajustar espacios y garantizar una experiencia de usuario fluida y responsiva.  
 
 ---
 
@@ -66,4 +79,4 @@ Para entrenar nuestro modelo, seleccionamos únicamente las variables numéricas
 - Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. Recuperado de https://matplotlib.org/  
 - World Wide Web Consortium. (2014). *HTML5: A vocabulary and associated APIs for HTML and XHTML*. Recuperado el 29 de mayo de 2025, de https://www.w3.org/TR/html5/  
 - World Wide Web Consortium. (2018). *Cascading Style Sheets (CSS) Snapshot 2018*. Recuperado el 29 de mayo de 2025, de https://www.w3.org/Style/CSS/
-
+- Mohammadinia, F. (2025). Heart Attack Dataset [Conjunto de datos]. Kaggle. Recuperado el 29 de mayo de 2025, de https://www.kaggle.com/datasets/fatemehmohammadinia/heart-attack-dataset-tarik-a-rashid

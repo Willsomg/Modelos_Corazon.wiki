@@ -6,13 +6,23 @@
 
 <!--- Índice -->
 ## 📑 Contenidos
-1. [Introducción](#1-introducción)  
-2. [Marco Teórico](#2-marco-teórico)  
-3. [Descripción del Dataset](#3-descripción-del-dataset)  
-4. [Descripción de los Pasos Realizados](#4-descripción-de-los--pasos-realizados)  
-5. [Visualizaciones Generadas](#5-visualizaciones-generadas)  
-6. [Conclusiones](#6-conclusiones)  
-7. [Bibliografía](#7-bibliografía)  
+
+- [1. Introducción](#1-introducción)  
+- [2. Marco Teórico](#2-marco-teórico)  
+- [3. Descripción del Dataset](#3-descripción-del-dataset)  
+- [4. Descripción de los Pasos Realizados](#4-descripción-de-los-pasos-realizados)  
+  - [4.1 Análisis Exploratorio de las Variables](#41-análisis-exploratorio-de-las-variables)  
+  - [4.2 Entrenamiento y Selección de Modelo con MLflow](#42-entrenamiento-y-selección-de-modelo-con-mlflow)  
+  - [4.3 Desarrollo de la Aplicación Web con Flask](#43-desarrollo-de-la-aplicación-web-con-flask)  
+- [5. Visualizaciones Generadas](#5-visualizaciones-generadas)  
+  - [5.1 Mapa de Calor de la Matriz de Correlaciones](#51-mapa-de-calor-de-la-matriz-de-correlaciones)  
+  - [5.2 Distribución de Ataques Cardíacos](#52-distribución-de-ataques-cardiacos)  
+  - [5.3 Distribución de Resultados por Género](#53-distribución-de-resultados-por-género)  
+  - [5.4 Casos Positivos y Negativos por Grupo de Edad](#54-casos-positivos-y-negativos-por-grupo-de-edad)  
+  - [5.5 Página de Predicción (Vista Principal)](#55-página-de-predicción-vista-principal)  
+  - [5.6 Página de Histórico de Predicciones](#56-página-de-histórico-de-predicciones)  
+- [6. Conclusiones](#6-conclusiones)  
+- [7. Bibliografía](#7-bibliografía)  
 
 ---
 
@@ -137,7 +147,7 @@ El gráfico de “Total de casos” y la tabla de “Últimos casos” proporcio
 
 ---
 
-## 7. Bibliografía (formato APA)
+## 7. Bibliografía
 
 - Pallets Projects. (s. f.). *Flask Documentation*. Recuperado el 29 de mayo de 2025, de https://flask.palletsprojects.com/  
 - The pandas development team. (2023). *pandas: powerful Python data analysis toolkit*. Recuperado el 29 de mayo de 2025, de https://pandas.pydata.org/  
